@@ -14,7 +14,7 @@ Gem::Specification.new do |spec|
 
   spec.homepage = 'https://github.com/y0wel/vegetable_box'
   spec.license = 'MIT'
-  spec.required_ruby_version = '>= 4.0.9'
+  spec.required_ruby_version = '>= 4.0.10'
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = 'https://github.com/y0wel/vegetable_box'
