@@ -11,3 +11,11 @@
 .rspec_status
 
 .DS_Store
+
+# credentials for the Docker job
+.env
+
+Dockerfile
+compose.yaml
+run.rb
+.dockerignore
