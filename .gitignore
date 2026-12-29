@@ -11,6 +11,7 @@
 .rspec_status
 
 .DS_Store
+NOTE.md
 
 # credentials for the Docker job
 .env
@@ -19,3 +20,4 @@ Dockerfile
 compose.yaml
 run.rb
 .dockerignore
+vegetable-box.tar.gz
