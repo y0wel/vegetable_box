@@ -14,16 +14,15 @@ module VegetableBox
       end
 
       def current_order(url_details, url_list, order_id)
-        order_id ||= current_order_id(url_list)
+        events = fetch_order_events(url_list)
+        order_id ||= current_order_id(events)
+        return [] if order_id.nil?
 
-        order_details = fetch_order_events(url_list).first['tours']
-        address_id = order_details.first['addressId']
-        tour_id = order_details.first['id']
+        tour = events.find { |event| event['date'] == delivery_date }&.dig('tours')&.first
+        return [] if tour.nil?
 
-        current_order_url = order_product_url(url_details, order_id, address_id, tour_id)
-        products = fetch_order_products(current_order_url)
-
-        order_items_from_products(products)
+        current_order_url = order_product_url(url_details, order_id, tour['addressId'], tour['id'])
+        order_items_from_products(fetch_order_products(current_order_url))
       end
 
       private
@@ -40,13 +39,12 @@ module VegetableBox
         current_order_as_json.dig('data', 'products') || []
       end
 
-      def current_order_id(url)
-        events = fetch_order_events(url)
+      def current_order_id(events)
         events
           .select { |event| event['date'] == delivery_date }
-          .flat_map { |event| event['tours'] }
-          .flat_map { |tour| tour['orders'] }
-          .first['id']
+          .flat_map { |event| event['tours'] || [] }
+          .flat_map { |tour| tour['orders'] || [] }
+          .first&.dig('id')
       end
 
       def order_product_url(url, order_id, address_id, tour_id)

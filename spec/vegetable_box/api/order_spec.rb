@@ -84,6 +84,19 @@ RSpec.describe VegetableBox::Api::Order do
     end
   end
 
+  describe '#current_order without a delivery' do
+    before { allow(order_api).to receive(:delivery_date).and_return('2026-01-30') }
+
+    it 'returns an empty list when no event matches the delivery date' do
+      expect(order_api.current_order('details_url', 'list_url', nil)).to eq([])
+    end
+
+    it 'returns an empty list when there are no events' do
+      allow(order_api).to receive(:fetch_order_events).and_return([])
+      expect(order_api.current_order('details_url', 'list_url', nil)).to eq([])
+    end
+  end
+
   describe '#build_order_items' do
     it 'returns formatted order items, skipping zero-amount products' do
       allow(order_api).to receive(:delivery_date).and_return('2026-01-23')

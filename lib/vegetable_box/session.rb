@@ -35,7 +35,10 @@ module VegetableBox
 
     def notify_current_order
       order_data = current_order(nil)
+      return false if order_data.empty?
+
       notifier.send_current_order(order_data)
+      true
     end
 
     private

@@ -84,5 +84,16 @@ RSpec.describe VegetableBox::Session do
 
       session.notify_current_order
     end
+
+    it 'does not notify when the order is empty' do
+      order_api = instance_double(VegetableBox::Api::Order)
+      notifier = instance_double(VegetableBox::Notifiers::TrelloEmail)
+      allow(VegetableBox::Api::Order).to receive(:new).and_return(order_api)
+      allow(VegetableBox::Notifiers::TrelloEmail).to receive(:new).and_return(notifier)
+      allow(order_api).to receive(:current_order).and_return([])
+      expect(notifier).not_to receive(:send_current_order)
+
+      expect(session.notify_current_order).to be(false)
+    end
   end
 end
