@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 require 'simplecov'
-SimpleCov.start do
-  add_filter '/spec/'
-end
+SimpleCov.skip '/spec/'
 
 require 'awesome_print'
 require 'vegetable_box'
